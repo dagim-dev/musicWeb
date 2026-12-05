@@ -1,6 +1,6 @@
 import { db, type TrackRecord } from './schema'
 
-export async function findTrackByYoutubeId(youtubeId: string): Promise<TrackRecord | undefined> {
+async function findTrackByYoutubeId(youtubeId: string): Promise<TrackRecord | undefined> {
   return db.tracks.where('youtubeId').equals(youtubeId).first()
 }
 
@@ -22,35 +22,6 @@ export async function addDownloadHistory(entry: {
   error: string | null
 }): Promise<void> {
   await db.downloadHistory.put(entry)
-}
-
-export async function getAllTracks(sortBy: 'date' | 'artist' | 'album' = 'date'): Promise<TrackRecord[]> {
-  const tracks = await db.tracks.toArray()
-  switch (sortBy) {
-    case 'artist':
-      return tracks.sort((a, b) => a.artist.localeCompare(b.artist))
-    case 'album':
-      return tracks.sort((a, b) => (a.album ?? '').localeCompare(b.album ?? ''))
-    default:
-      return tracks.sort(
-        (a, b) => new Date(b.downloadedAt).getTime() - new Date(a.downloadedAt).getTime(),
-      )
-  }
-}
-
-export async function searchTracks(query: string): Promise<TrackRecord[]> {
-  const lower = query.toLowerCase()
-  const tracks = await db.tracks.toArray()
-  return tracks.filter(
-    (track) =>
-      track.title.toLowerCase().includes(lower) ||
-      track.artist.toLowerCase().includes(lower) ||
-      (track.album?.toLowerCase().includes(lower) ?? false),
-  )
-}
-
-export async function deleteTrack(id: string): Promise<void> {
-  await db.tracks.delete(id)
 }
 
 export async function getSetting(key: string, fallback = ''): Promise<string> {

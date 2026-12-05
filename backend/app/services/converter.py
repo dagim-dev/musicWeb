@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from __future__ import annotations
-
 import asyncio
 import re
 import shutil
@@ -90,21 +88,3 @@ async def convert_to_mp3(
             await result
 
     return output_path
-
-
-def ffmpeg_version() -> str | None:
-    if not _ffmpeg_available():
-        return None
-    import subprocess
-
-    try:
-        result = subprocess.run(
-            ["ffmpeg", "-version"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        first_line = result.stdout.splitlines()[0] if result.stdout else ""
-        return first_line.replace("ffmpeg version ", "").split(" ")[0] or None
-    except Exception:
-        return None

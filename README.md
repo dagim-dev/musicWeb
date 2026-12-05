@@ -31,7 +31,7 @@ FastAPI backend on your Mac
 - Single videos, playlists, and album-style playlists
 - Per-track progress for downloading, converting, tagging, and delivery
 - Real-time Socket.IO updates with REST polling as a fallback
-- Local library history with export and import
+- Local download history with JSON export and import (in Settings)
 - Duplicate detection before re-downloading
 - Individual MP3 downloads, or a ZIP for playlists
 
@@ -57,12 +57,12 @@ cd musicWeb
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 cp .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-YouTube extraction breaks when yt-dlp is out of date. Check the version with `yt-dlp --version`, and update it with `pip install -U yt-dlp` if downloads start failing.
+Media extraction breaks when yt-dlp is out of date. Check the version with `yt-dlp --version`, and update it with `pip install -U yt-dlp` if downloads start failing.
 
 ### 3. Start the frontend
 
@@ -122,7 +122,7 @@ The browser PWA saves files through the normal Downloads flow. The Capacitor APK
 ```text
 musicWeb/
 ├── frontend/            # React PWA (plus the Capacitor Android project)
-├── backend/             # FastAPI media pipeline
+├── backend/             # FastAPI media pipeline (plus its Dockerfile)
 ├── .github/workflows/   # CI for the frontend and backend
 └── docker-compose.yml
 ```
