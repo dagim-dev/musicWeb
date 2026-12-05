@@ -90,8 +90,6 @@ Run `npm run dev` on your Mac, then run the app from Android Studio.
 
 | Package                  | Purpose                                               |
 | ------------------------ | ----------------------------------------------------- |
-| `@capacitor/filesystem`  | Capacitor file APIs (reserved for future use)         |
-| `@capacitor/share`       | Share sheet (reserved for Samsung Music share intent) |
 | **DgLabsSaver** (custom) | Saves MP3 to `Downloads/DgLabs/` via MediaStore       |
 
 Custom plugin source: `android/app/src/main/java/com/dglabs/tunefetch/DgLabsSaverPlugin.java`

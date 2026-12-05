@@ -22,7 +22,7 @@ Built as a full-stack university project: React/Vite frontend, FastAPI media pip
 | M1  | Paste URL → MP3 in Android Downloads with tags          | ✅     |
 | M2  | Add to Home Screen → standalone PWA                     | ✅     |
 | M3  | Playlist/album download with per-track progress         | ✅     |
-| M4  | Library visible offline (local metadata)                | ✅     |
+| M4  | Download history stored offline (local metadata)        | ✅     |
 | M5  | Re-paste URL → duplicate detection modal                | ✅     |
 | M6  | Local LAN access from phone browser                     | ✅     |
 | M7  | 3-minute demo flow (install → download → Samsung Music) | ✅     |
@@ -77,9 +77,9 @@ flowchart TB
 - Real-time Socket.IO progress with REST polling fallback
 - Download queue with reorder, cancel, retry failed tracks
 - Individual MP3 or streaming ZIP for playlists
-- Local library with offline metadata and cached cover thumbnails
+- Local download history with offline metadata and cached cover thumbnails
 - Duplicate detection before re-downloading
-- Library export/import (JSON backup)
+- Download history export/import (JSON backup)
 - Samsung Music integration (post-download shortcut)
 
 ---
@@ -95,7 +95,7 @@ See [`DEMO.md`](./DEMO.md) for the full presenter script.
 3. Paste a URL → Analyze → Add to Queue
 4. Show per-track progress stages
 5. Tap **Open Samsung Music** → verify artist, album, cover art
-6. Library tab → show offline history and duplicate detection
+6. Queue tab → show download status, then re-paste the URL to show duplicate detection
 
 ---
 

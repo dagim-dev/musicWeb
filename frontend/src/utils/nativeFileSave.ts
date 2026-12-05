@@ -1,7 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 
 export const DGLABS_FOLDER = 'DgLabs'
-export const DGLABS_DOWNLOAD_PATH = `Download/${DGLABS_FOLDER}`
 
 export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform()
@@ -13,7 +12,7 @@ interface DgLabsSaverPlugin {
 
 const DgLabsSaver = registerPlugin<DgLabsSaverPlugin>('DgLabsSaver')
 
-export async function blobToBase64(blob: Blob): Promise<string> {
+async function blobToBase64(blob: Blob): Promise<string> {
   const buffer = await blob.arrayBuffer()
   const bytes = new Uint8Array(buffer)
   let binary = ''

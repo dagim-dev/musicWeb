@@ -10,7 +10,7 @@
 
 **Local fallback:**
 
-1. Start the stack with `docker compose up --build` (or run backend + frontend dev servers directly).
+1. Start the stack with `docker compose up --build` from the repo root (or run the backend and frontend dev servers directly).
 2. Open `http://localhost:5173` on the same Mac or use Chrome DevTools mobile emulation.
 3. Confirm the app can analyze a known public URL before you begin the live presentation.
 
@@ -44,14 +44,13 @@
 - Show per-track progress: "Track 4 of 12 — Converting 67%"
 - For ZIP mode, tap **Download ZIP** when the job completes
 
-### 4. Library & duplicate detection (30 seconds)
+### 4. Queue & duplicate detection (30 seconds)
 
-> "All download history is stored locally and works offline."
+> "Every download is tracked in the queue, and history is stored locally on the device."
 
-- Switch to **Library** tab
-- Show previously downloaded tracks with cover art
-- Search by artist or title
-- Return to Home, paste the same URL again
+- Switch to the **Queue** tab
+- Show active and finished downloads with cover art and per-track status
+- Return to **Download**, paste the same URL again
 - Show the **Already downloaded** modal — choose Skip or Download anyway
 
 ### 5. Samsung Music (15 seconds)

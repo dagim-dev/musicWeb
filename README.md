@@ -28,7 +28,7 @@ FastAPI backend on your Mac
 - Video, playlist, and album-style playlist support
 - Per-track progress updates for downloading, converting, tagging, and delivery
 - Real-time Socket.IO updates with REST polling fallback
-- Local library history with export/import support
+- Local download history with JSON export/import (in Settings)
 - Duplicate detection before re-downloading
 - Individual MP3 downloads or ZIP packaging for playlists
 
@@ -106,8 +106,7 @@ The browser PWA saves through the normal Downloads flow. The Capacitor APK can s
 ```text
 musicWebsite/
 ├── frontend/          # React PWA
-├── backend/           # FastAPI media pipeline
-├── docs/              # Additional local notes
+├── backend/           # FastAPI media pipeline (+ Dockerfile)
 └── docker-compose.yml
 ```
 

@@ -15,7 +15,7 @@ function resolveTheme(mode: ThemeMode): 'dark' | 'light' {
   return mode
 }
 
-export function applyTheme(mode: ThemeMode) {
+function applyTheme(mode: ThemeMode) {
   const resolved = resolveTheme(mode)
   document.documentElement.dataset.theme = resolved
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[resolved])
